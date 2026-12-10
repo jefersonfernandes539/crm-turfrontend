@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "node scripts/db-migrate.mjs",
+    "db:dump-schema": "node scripts/dump-schema.mjs",
     "user:create": "node scripts/create-user.mjs",
     "storage:migrate": "node scripts/migrate-storage.mjs"
   },

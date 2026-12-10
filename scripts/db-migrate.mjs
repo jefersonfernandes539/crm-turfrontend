@@ -33,6 +33,19 @@ for (const file of files) {
   if (done.has(file)) continue;
   const sql = await readFile(path.join(dir, file), "utf8");
   process.stdout.write(`→ ${file} ... `);
+
+  // "-- skip-if-exists: public.tabela": se a tabela já existe (banco restaurado
+  // de um dump), só registra a migração como aplicada.
+  const guard = sql.match(/^--\s*skip-if-exists:\s*(\S+)/m);
+  if (guard) {
+    const { rows: [r] } = await client.query("select to_regclass($1) is not null as exists", [guard[1]]);
+    if (r.exists) {
+      await client.query("insert into public.schema_migrations (name) values ($1)", [file]);
+      console.log(`já existe (${guard[1]}), registrada sem executar`);
+      continue;
+    }
+  }
+
   try {
     await client.query("begin");
     await client.query(sql);

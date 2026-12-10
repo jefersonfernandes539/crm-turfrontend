@@ -15,10 +15,9 @@ implementada em `src/services/db`.
 ## Projeto novo (sem dados antigos)
 
 1. Crie o banco no Neon e o bucket no R2; preencha `.env.local` a partir de `.env.example`.
-2. Crie as tabelas do CRM (o schema antigo vivia só no Supabase; restaure-o pelo passo a passo abaixo).
-3. `npm run db:migrate`
-4. `npm run user:create -- voce@email.com "senha" "Seu Nome"`
-5. `npm run dev`
+2. `npm run db:migrate` (cria o schema base do CRM, `app_users` e hospedagem)
+3. `npm run user:create -- voce@email.com "senha" "Seu Nome"`
+4. `npm run dev`
 
 ## Trazendo os dados do Supabase
 
@@ -41,6 +40,13 @@ Precisa do `pg_dump`/`psql` na mesma versão (ou maior) do Postgres do Supabase.
    `npm run storage:migrate`. Ele copia tudo para o R2 e imprime o SQL que troca as URLs
    antigas (`...supabase.co/storage/...`) gravadas no banco — rode esse SQL no Neon.
 6. Teste o login e as telas; depois pode desligar o projeto no Supabase.
+
+## Regerar o schema base
+
+`db/migrations/20261125000050_crm_base.sql` foi gerado do Supabase com
+`npm run db:dump-schema` (precisa de `SUPABASE_DB_URL` no `.env.local`).
+Num banco restaurado do dump, o `db:migrate` detecta que as tabelas já existem
+(`-- skip-if-exists`) e só registra essa migração.
 
 ## Observações
 
