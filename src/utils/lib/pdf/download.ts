@@ -14,7 +14,7 @@ const nomeArquivo = (codigo?: string, cliente?: string): string => {
       .trim()
       .replace(/\s+/g, " ");
 
-  return `${norm(codigo || `BTJR${Date.now()}`)} - ${norm(
+  return `${norm(codigo || `TH${Date.now()}`)} - ${norm(
     cliente || "Voucher"
   )}.pdf`;
 };

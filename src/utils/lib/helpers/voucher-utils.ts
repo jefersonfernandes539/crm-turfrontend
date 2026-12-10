@@ -6,7 +6,7 @@ export async function generateUniqueCode(): Promise<string> {
 
   do {
     code =
-      "BTJR" +
+      "TH" +
       dayjs().format("YYYYMMDDHHmmss") +
       Math.random().toString(36).slice(2, 6).toUpperCase();
 

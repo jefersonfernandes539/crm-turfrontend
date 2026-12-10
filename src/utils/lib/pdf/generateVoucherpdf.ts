@@ -10,7 +10,7 @@ const nomeArquivo = (codigo?: string, cliente?: string) => {
       .replace(/[^\w\s-]/g, "")
       .trim()
       .replace(/\s+/g, " ");
-  return `${norm(codigo || `BTJR${Date.now()}`)} - ${norm(
+  return `${norm(codigo || `TH${Date.now()}`)} - ${norm(
     cliente || "Voucher"
   )}.pdf`;
 };

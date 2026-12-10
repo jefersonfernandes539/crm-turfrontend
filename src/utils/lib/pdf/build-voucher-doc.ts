@@ -1,6 +1,7 @@
 import { VoucherPayload } from "@/types/Voucher.js";
 import type { Content, TDocumentDefinitions } from "pdfmake/interfaces.js";
 import { getBrandLogo } from "./logo";
+import { COMPANY } from "@/utils/constants/company";
 
 const PAL = {
   blue: "#0C3B6B",
@@ -16,7 +17,7 @@ const BRL = (n = 0) =>
 const D = (s?: string) =>
   s ? new Date(s).toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "-";
 
-const layoutBTJR = {
+const voucherLayout = {
   paddingLeft: () => 12,
   paddingRight: () => 12,
   paddingTop: () => 7,
@@ -39,7 +40,7 @@ const sectionBar = (title: string) => ({
 
 const whiteCard = (table: any) => ({
   ...table,
-  layout: layoutBTJR,
+  layout: voucherLayout,
   fillColor: PAL.white,
   margin: [0, 0, 0, 6],
 });
@@ -109,20 +110,13 @@ export async function buildVoucherDoc(
       {
         stack: [
           {
-            text: "TurHost CRM - Turismo e Hospedagem",
+            text: COMPANY.name,
             style: "hbrand",
             alignment: "center",
           },
-          {
-            text: "Rua Osvaldo Cruz, 01 - Sala 405 - Ed. Beiramar Trade Center - Meireles",
-            style: "hsmall",
-            alignment: "center",
-          },
-          {
-            text: "CNPJ - 47.404.049/0001-73 • www.beachturjeri.com.br • (85) 99270-9853",
-            style: "hsmall",
-            alignment: "center",
-          },
+          ...[COMPANY.address, COMPANY.contact]
+            .filter(Boolean)
+            .map((text) => ({ text, style: "hsmall", alignment: "center" })),
         ],
         margin: [0, 0, 0, 10],
       },
@@ -241,7 +235,7 @@ export async function buildVoucherDoc(
             ],
           ],
         },
-        layout: layoutBTJR,
+        layout: voucherLayout,
         fillColor: PAL.white,
         margin: [0, 0, 0, 8],
       },

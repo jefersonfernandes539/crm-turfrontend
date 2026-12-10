@@ -43,7 +43,7 @@ async function genUniqueCode() {
   let code;
   do {
     code =
-      "BTJR" +
+      "TH" +
       dayjs().format("YYYYMMDDHHmmss") +
       Math.random().toString(36).slice(2, 6).toUpperCase();
     const { data } = await db

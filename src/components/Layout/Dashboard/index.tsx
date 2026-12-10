@@ -18,6 +18,7 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { db } from "@/services/db";
 import { getBreadcrumb } from "@/utils/constants/sidebar";
+import { DemoBadge } from "@/components/DemoBadge";
 
 type Props = {
   children: React.ReactNode;
@@ -99,7 +100,8 @@ export const Dashboard: React.FC<Props> = ({ children }) => {
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 !h-4" />
           <PageBreadcrumb />
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <DemoBadge />
             <Toggle.Color />
           </div>
         </header>

@@ -45,5 +45,5 @@ export const genCode = () => {
     .replace(/[-:TZ.]/g, "")
     .slice(0, 14);
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `BTJR${ts}${rand}`;
+  return `TH${ts}${rand}`;
 };

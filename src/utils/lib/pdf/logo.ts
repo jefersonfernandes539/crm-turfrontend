@@ -1,4 +1,4 @@
-const KEY = "btjr_logo_v3";
+const KEY = "turhost_logo_v1";
 const LOGO_URL =
   "/logo.png";
 

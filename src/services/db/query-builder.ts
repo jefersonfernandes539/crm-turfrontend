@@ -5,10 +5,15 @@ import type {
   FilterOp,
   QueryDescriptor,
 } from "./types";
+import { DEMO_MODE } from "@/utils/demo";
 
 type SingleMode = "single" | "maybeSingle" | undefined;
 
 async function postQuery(descriptor: QueryDescriptor): Promise<DbResponse<any>> {
+  if (DEMO_MODE) {
+    const { runDemoQuery } = await import("./demo/engine");
+    return runDemoQuery(descriptor);
+  }
   try {
     const res = await fetch("/api/db", {
       method: "POST",
