@@ -16,6 +16,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button, Toast } from "@/components";
 import Image from "next/image";
+import { Sparkles } from "lucide-react";
+import { DEMO_CREDENTIALS, DEMO_MODE } from "@/utils/demo";
 
 type LoginFormData = {
   email: string;
@@ -78,12 +80,35 @@ export default function LoginForm() {
 
       <div className="flex flex-col py-6 w-full md:min-w-60">
         <CardHeader className="mb-4">
-          <CardTitle className="text-xl">Bem-vindo Beach Tur</CardTitle>
+          <CardTitle className="text-xl">Bem-vindo ao TurHost CRM</CardTitle>
           <CardDescription className="text-xs text-[#f8b00e] transition-colors duration-200">
-            Informe seu e-mail e senha para acessar sua conta
+            {DEMO_MODE
+              ? "Versão de demonstração com dados fictícios"
+              : "Informe seu e-mail e senha para acessar sua conta"}
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {DEMO_MODE && (
+            <div className="mb-5 grid gap-3 border-b pb-5 text-xs text-muted-foreground">
+              <p>
+                Explore todos os módulos à vontade: o que você criar ou editar
+                fica salvo só neste navegador.
+              </p>
+              <Button.Primary
+                type="button"
+                className="w-full gap-2 hover:bg-[#f8b00e] transition-colors duration-200"
+                disabled={loading}
+                onClick={() => onSubmit({ ...DEMO_CREDENTIALS })}
+              >
+                <Sparkles className="size-4" />
+                {loading ? "Entrando..." : "Entrar na demonstração"}
+              </Button.Primary>
+              <p className="text-center break-all">
+                ou entre com <strong>{DEMO_CREDENTIALS.email}</strong> e senha{" "}
+                <strong>{DEMO_CREDENTIALS.password}</strong>
+              </p>
+            </div>
+          )}
           <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
             {/* Email */}
             <div className="grid gap-2">

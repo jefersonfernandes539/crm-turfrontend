@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TurHost CRM
 
-## Getting Started
+CRM para agências de turismo e hospedagens (hostels, campings, pousadas e chalés):
+reservas de passeios, vouchers em PDF, parceiros e tabela de preços, vendas e
+ranking de vendedores, relatórios e mapa de ocupação de hospedagem.
 
-First, run the development server:
+Stack: Next.js 15 · React 19 · Tailwind · Postgres (Neon) · Cloudflare R2.
+
+## Versão de demonstração
+
+O app tem um modo demonstração que roda inteiro no navegador, com dados
+fictícios — não precisa de banco, R2 nem `AUTH_SECRET`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev:demo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3000>: você entra direto no painel. Também dá para
+usar o link `/demo` ou o botão **Entrar na demonstração** na tela de login
+(credenciais `demo@turhost.demo` / `demo1234`, mas qualquer e-mail/senha entra).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Tudo o que o visitante cria, edita ou exclui fica salvo só no navegador dele
+  (`localStorage`); o botão ↺ no topo do painel restaura os dados originais.
+- As datas dos dados fictícios são relativas ao dia de hoje, então o dashboard
+  e o mapa de hospedagem sempre mostram movimento no mês atual.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Publicar a demo** (ex.: Vercel): crie o projeto apontando para este repositório
+e defina apenas a variável `NEXT_PUBLIC_DEMO_MODE=true`.
 
-## Learn More
+## Rodando com banco de verdade
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local   # preencha DATABASE_URL, AUTH_SECRET e R2_*
+npm run db:migrate
+npm run user:create
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Detalhes da migração do Supabase em [`db/MIGRACAO.md`](db/MIGRACAO.md).
